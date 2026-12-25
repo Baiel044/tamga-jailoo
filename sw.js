@@ -1,5 +1,5 @@
 // Оюнду жаңыртканда V санын көбөйтүңүз
-const V='tamga-10',F=["./", "index.html", "manifest.json", "icon.png", "data.js", "voice.mp3", "cyrillic.woff2", "cyrillic-ext.woff2", "latin.woff2"];
+const V='tamga-11',F=["./", "index.html", "manifest.json", "icon.png", "data.js", "voice.mp3", "cyrillic.woff2", "cyrillic-ext.woff2", "latin.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'}))).then(()=>c.add('music.m4a').catch(()=>{}))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tamga-')&&x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const net=(r,o)=>fetch(r,o).then(x=>{if(x.ok){const y=x.clone();caches.open(V).then(c=>c.put(r,y))}return x});

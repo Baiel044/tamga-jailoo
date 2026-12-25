@@ -198,13 +198,13 @@ dialog::backdrop{background:#3a1a12b0}dialog h2{margin:0 0 8px;font-weight:1000;
 <p><b>Кантип ойнойбуз?</b> Баланын жашын тандаңыз: 3 жашта 2 гана тандоо жана жеңил тамгалар чыгат, 6 жашта 6 тандоо, кичине тамгалар жана узун сөздөр болот. Катага айып жок.</p>
 <p><b>Алиппе үйү.</b> 36 тамга, ар бирине сүрөт, сөз жана үн.</p>
 <p><b>Чүкө атуу.</b> Тамганы таанып табуу. Ордодо чүкөнү сака менен атып чыгарышат.</p>
-<p><b>Ат чабыш.</b> Сөздүн биринчи тамгасын табуу. Экөөлөп ойносо, телефонду ортого жаткырып, эки жагынан отурушат.</p>
+<p><b>Ат чабыш.</b> Сөздүн биринчи тамгасын табуу. Үч жолу катары менен катасыз тапса, аты канаттуу тулпарга айланат. Экөөлөп ойносо, телефонду ортого жаткырып, эки жагынан отурушат.</p>
 <p><b>Боз үй тигүү.</b> Тамгадан сөз куруу. Бала боз үйдүн бөлүктөрүн тигүү иретинде үйрөнөт: босого, кереге, түндүк, уук, туурдук, үзүк.</p>
 <p><b>Жашынмак.</b> Бадалдын артына жашынган жаныбарды тамгасы боюнча табуу.</p>
 <p><b>Алма терүү.</b> Түшүп жаткан алмалардын ичинен керектүү тамганы тандоо: көңүл буруу жана шамдагайлык.</p>
 <p><b>Сандык.</b> Ар бир жеңиштен кийин сандыктан жаңы жаныбар чыгып, баланын өз жайлоосуна кошулат. Баары 12. Жеңиш сайын 3 тамак берилет, аны менен жаныбарларын багат.</p>
 <p><b>Комуз.</b> Керектүү тамгасы бар кылды чертсе, күү уланат.</p>
-<p><b>Ак терек, көк терек.</b> Эл оюну: тамгасы айтылган бала сиздин катарга чуркап өтөт.</p>
+<p><b>Ак терек, көк терек.</b> Эл оюну: чакырылган бала чуркап келип, чынжырды үзүп кошулат, кийинкисинде биздин бала барып, ээрчитип келет.</p>
 <p><b>Табышмак.</b> Угуп, жообун сүрөттөн табат. Жаңылмачтар алиппедеги айрым тамгаларда бар.</p>
 <p><b>Шырдак.</b> Тамганы манжа менен боёо. Сандар жана жебелер жазуу иретин көрсөтөт.</p>
 <p>Күнүнө 10–15 мүнөт, бала менен бирге ойногон жакшы.</p>
@@ -277,6 +277,37 @@ dialog::backdrop{background:#3a1a12b0}dialog h2{margin:0 0 8px;font-weight:1000;
 /* туурасынан, бирок кууш эмес экран (планшет) */
 @media(min-aspect-ratio:6/5) and (max-aspect-ratio:8/5){.hid{--s:calc(var(--v)*30)}.ring{width:min(calc(var(--v)*66),56vw)}.rug{width:min(calc(var(--v)*76),58vw)}.ck span{font-size:calc(var(--v)*9.500)}}
 </style>
+<style>
+/* ===== ат чабыш ===== */
+.rc{background:linear-gradient(#7fd0f2,#d8f3ff 48%);overflow:hidden}.rc::after{display:none}.ly{position:absolute;left:0;background-repeat:repeat-x;background-size:auto 100%;will-change:transform}
+.hl{top:6%;height:44%}.cr{top:20%;height:36%}.gd{position:absolute;left:0;right:0;top:54%;bottom:0;background:linear-gradient(#7cc255 0 9%,#c9945a 9% 12%,#e3b878 12% 88%,#7cc255 88%)}.gr{top:58%;height:42%}
+.st{position:absolute;height:52%;aspect-ratio:200/184;transition:left 1s cubic-bezier(.3,.1,.3,1);will-change:left}.st svg{overflow:visible}
+.st .bd{animation:bd var(--t,.42s) infinite alternate ease-in-out;transform-origin:50% 60%}@keyframes bd{from{transform:translateY(3px) rotate(2deg)}to{transform:translateY(-5px) rotate(-3deg)}}
+.st .f,.st .b{transform-box:fill-box;transform-origin:50% 4%;animation:lf var(--t,.42s) infinite alternate ease-in-out}.st .b{animation-name:lb}.st .d{animation-delay:-.13s}
+@keyframes lf{from{transform:rotate(38deg)}to{transform:rotate(-46deg)}}@keyframes lb{from{transform:rotate(-40deg)}to{transform:rotate(44deg)}}
+.st.go{--t:.2s}.st .wg{display:none;transform-origin:92px 60px;animation:wg .35s infinite alternate}.st.tul .wg{display:block}@keyframes wg{from{transform:rotate(12deg)}to{transform:rotate(-22deg)}}
+.st .du{position:absolute;left:-6%;bottom:2%;width:34%;height:26%;opacity:0}.st.go .du{animation:du .4s infinite}@keyframes du{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:translateX(-60%) scale(1.3)}}
+.st.sl{animation:sl .5s}@keyframes sl{30%{transform:rotate(-9deg) translateY(-4%)}65%{transform:rotate(5deg)}}
+.fin{position:absolute;top:6%;bottom:0;aspect-ratio:70/200;left:0;z-index:2;transform:translateX(-400%)}.fin.cut .rb{display:none}
+.mp{position:absolute;left:12px;right:12px;top:8px;height:8px;border-radius:9px;background:#fff9;z-index:9}.mp i{position:absolute;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid #fff;transition:left 1s;box-shadow:0 1px 3px #0005}.mp i:first-child{width:26px;height:26px;margin:-13px;z-index:2}.mp::after{content:"";position:absolute;right:-4px;top:-8px;width:16px;height:24px;border-radius:4px;background:repeating-conic-gradient(#fff 0 25%,#c8202f 0 50%) 0/8px 8px}
+.tl{position:absolute;left:50%;top:22px;transform:translateX(-50%);background:var(--sun);color:var(--deep);font-weight:1000;font-size:clamp(20px,4vmin,34px);line-height:1;padding:.3em .8em .4em;border-radius:99px;z-index:9;animation:pop .5s}
+.race1 .track{height:40%}.race1 .q,.race2 .q{background:var(--felt);border-radius:24px;padding:10px;box-shadow:0 5px 0 #0003}.race1 .q{width:min(62%,260px)}.race2 .q{width:min(34%,130px)}
+.track.t2{height:34%}
+.hint{animation:hint .7s 6 alternate!important}@keyframes hint{to{transform:scale(1.16);box-shadow:0 0 0 8px var(--sun)}}
+/* ===== ак терек, көк терек ===== */
+.fld{position:relative;flex:1;width:100%;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:6px}
+.fld .tr{position:absolute;top:50%;height:44%;aspect-ratio:50/120;transform:translateY(-50%);z-index:0}.tr.a{left:0}.tr.bl{right:0}
+.row{position:relative;display:flex;justify-content:center;width:100%;z-index:1}.row>*{flex:none;aspect-ratio:120/236;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}.row svg,.run svg{overflow:visible}
+.op>*{width:min(calc(100%/var(--n)),calc(var(--v)*15))}.tm>*{width:min(calc(100%/var(--n)),calc(var(--v)*11.500))}
+.sway>*{animation:sway .55s 6 alternate ease-in-out}@keyframes sway{from{transform:translateX(-5px) rotate(-3deg)}to{transform:translateX(5px) rotate(3deg)}}
+.jp>*{animation:jp .32s 8 alternate ease-out}.jp>:nth-child(2n){animation-delay:.14s}@keyframes jp{to{transform:translateY(-22%)}}
+.run{position:absolute;z-index:6;pointer-events:none}.run .lg{transform-box:fill-box;transform-origin:50% 0;animation:rl .17s infinite alternate}.run .lg+.lg{animation-direction:alternate-reverse}@keyframes rl{from{transform:rotate(34deg)}to{transform:rotate(-34deg)}}
+.new{animation:pop .5s}
+@media(min-aspect-ratio:6/5){
+ #stage.race1{grid-template:50% minmax(0,1fr)/minmax(0,2fr) minmax(0,3fr)}.race1 .track{height:100%}.race1 .q{width:auto;aspect-ratio:1.150;max-width:100%}.race2 .side .q{padding:6px}.track.t2{height:34%}.race2 .side .q{width:calc(var(--v)*22);height:calc(var(--v)*24)}
+ #stage.terek{display:flex;grid-template:none}.fld{height:100%}.op>*{width:min(calc(100%/var(--n)),calc(var(--v)*23))}.tm>*{width:min(calc(100%/var(--n)),calc(var(--v)*17))}
+}
+</style>
 <script src="data.js"></script>
 <script>
 {
@@ -297,6 +328,12 @@ const HAT={'00':'<path d="M27 72Q34 20 57 6h6Q86 20 93 72z" fill="#fffdf6"/><pat
 HAT['01']=HAT['11']='<path d="M28 66Q30 24 60 20Q90 24 92 66z" fill="#7d1220"/><path d="M60 20Q90 24 92 66H76Q76 34 60 20z" fill="#5a0c18"/><path d="M60 22v40M42 58q0-20 18-36M78 58q0-20-18-36" stroke="#ffc62e" stroke-width="3" fill="none"/><path d="M17 80Q12 56 34 57Q47 50 60 56Q73 50 86 57Q108 56 103 80Q60 66 17 80z" fill="#7a4a28"/><path d="M24 66q6-5 12-2M50 62q6-4 12 0M80 63q8-2 13 4" stroke="#a87246" stroke-width="3" fill="none" stroke-linecap="round"/>';
 const kidS=(g=0,h=0,c=0,l='')=>`<path d="M22 200Q24 128 60 126Q96 128 98 200z" fill="${COAT[c][0]}"/><path d="M60 126q36 2 38 74H78Q82 150 60 126z" fill="${COAT[c][1]}"/>${l?`<rect x="30" y="140" width="60" height="56" rx="13" fill="#fff6e2"/><text x="60" y="184" text-anchor="middle" font-weight="1000" font-size="46" fill="#c8202f">${l}</text>`:'<path d="M52 128h16v72H52z" fill="#ffc62e"/>'}<circle cx="60" cy="94" r="35" fill="#f3bd8c"/><circle cx="25" cy="97" r="7" fill="#e9a877"/><circle cx="95" cy="97" r="7" fill="#e9a877"/><circle cx="38" cy="106" r="7" fill="#f08a72" opacity=".7"/><circle cx="82" cy="106" r="7" fill="#f08a72" opacity=".7"/>${g?'<path d="M27 86Q30 68 60 68Q90 68 93 86Q60 70 27 86z" fill="#2b1a18"/><path d="M25 84Q16 116 22 150M34 100Q26 126 32 146M95 84Q104 116 98 150M86 100Q94 126 88 146" stroke="#2b1a18" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M22 150v5M32 146v5M98 150v5M88 146v5" stroke="#e8394a" stroke-width="7" stroke-linecap="round"/>':''}<path d="M41 94q6-8 12 0M67 94q6-8 12 0" stroke="#3a1a12" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M46 108q14 17 28 0z" fill="#8c1f2a"/>${HAT[''+g+h]}`;
 const kid=(...a)=>S('120 200',kidS(...a));
+/* бою толук бала: кол кармашып турат, буту өзүнчө кыймылдайт */
+const kidF=(a,l='')=>S('120 236',`<g class="lg"><path d="M46 190V222" stroke="#3a1a12" stroke-width="17" stroke-linecap="round"/><path d="M42 226H56" stroke="#7d1220" stroke-width="13" stroke-linecap="round"/></g><g class="lg"><path d="M76 190V222" stroke="#3a1a12" stroke-width="17" stroke-linecap="round"/><path d="M72 226H86" stroke="#7d1220" stroke-width="13" stroke-linecap="round"/></g><path d="M34 144Q14 150 3 166M86 144Q106 150 117 166" stroke="${COAT[a[2]||0][1]}" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="0" cy="169" r="8" fill="#f3bd8c"/><circle cx="120" cy="169" r="8" fill="#f3bd8c"/>${kidS(...a)}${l?`<rect x="17" y="133" width="86" height="66" rx="15" fill="#fff6e2" stroke="#c8202f" stroke-width="5"/><text x="60" y="185" text-anchor="middle" font-weight="1000" font-size="56" fill="#3a1a12">${l}</text>`:''}`);
+/* чабандесчен ат, оңго чабат */
+const HC=[['#b5622c','#8a4319','#3a1a12'],['#54424f','#372a36','#17111b'],['#dfe3ea','#aab2c0','#7b8496']];
+const steed=(h,k)=>{const [a,b,m]=HC[h],leg=(c,x,y,p,q)=>`<g class="${p}"><path d="M${x} ${y}l${q?'-5 24 8 24':'7 24-5 24'}" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x+(q?3:2)} ${y+49}h7" stroke="#17111b" stroke-width="10" stroke-linecap="round"/></g>`;
+ return `<svg viewBox="0 -28 200 184">${leg(b,136,94,'f d',0)}${leg(b,62,94,'b d',1)}<g class="bd"><path d="M44 68Q14 60 2 92Q14 88 20 99Q28 84 48 86z" fill="${m}"/><path d="M36 84Q36 58 70 62Q100 66 124 58L146 26Q152 14 164 16L187 34Q195 42 189 50Q182 56 172 50L162 48Q156 66 150 84Q146 108 118 106Q90 104 70 108Q38 112 36 84z" fill="${a}"/><path d="M36 84Q38 112 70 108Q90 104 118 106Q146 108 150 84Q136 98 110 95Q70 98 36 84z" fill="${b}" opacity=".7"/><path d="M155 19L156 3L168 17z" fill="${a}"/><path d="M118 62Q122 34 145 18Q152 9 161 14Q150 26 146 42Q140 60 128 68z" fill="${m}"/><circle cx="168" cy="30" r="3.500" fill="#17111b"/><path d="M172 50L178 27M174 42Q140 56 112 48" stroke="#c8202f" stroke-width="3.500" fill="none"/><g class="wg"><path d="M96 62Q88 16 34 2Q40 16 30 22Q42 28 34 36Q48 40 44 50Q64 52 96 62z" fill="#fff"/><path d="M92 58Q80 28 48 14M90 60Q72 40 46 34" stroke="#ffc62e" stroke-width="3.500" fill="none"/></g><path d="M74 60Q98 64 116 57L121 90Q98 98 77 93z" fill="#c8202f"/><path d="M76 86Q98 92 120 83" stroke="#ffc62e" stroke-width="5" fill="none"/><g transform="translate(70 -23) scale(.44)">${kidS(...k)}</g><path d="M98 60Q108 72 103 88" stroke="${COAT[k[2]||0][1]}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M102 91h9" stroke="#17111b" stroke-width="9" stroke-linecap="round"/></g>${leg(a,128,96,'f',0)}${leg(a,54,94,'b',1)}</svg>`};
 let uid=0;
 function yurt(n){const u='y'+uid++;let s='<ellipse cx="150" cy="200" rx="134" ry="13" fill="#2f7a3a" opacity=".45"/>';
  const dome='M34 118Q60 62 122 38H178Q240 62 266 118z',wall='M34 114H266L258 200H42z';
@@ -407,16 +444,31 @@ komuz(t){let i=0;const N=6,todo=pick(N),mel=[[2,3,4],[4,3,2],[1,2,3],[5,4,3],[2,
   stage.querySelector('.kb').onclick=async e=>{const b=e.target.closest('button');if(!b||busy)return;b.classList.remove('v');void b.offsetWidth;b.classList.add('v');
    if(b.dataset.l!=l){miss=1;wrong(b.firstChild);return say('l'+b.dataset.l,'no')}
    busy=true;learn(l,!miss);say();play(mel[i]);boom(b.firstChild);i++;dots(i,N);await wait(1000);if(!live(t))return;say('l'+l);await wait(900);next()}})()},
-terek(t){let i=0;const N=5,todo=pick(N),look=()=>[rnd(2),rnd(2),rnd(4)];let team='';
- (function next(){if(!live(t))return;dots(i,N);if(i==N)return win();
-  const l=todo[i],n=Math.max(3,count()),set=mix([l,...few(pool(),l,n-1)]).map(c=>[c,look()]);let busy=false,miss=0;
-  stage.innerHTML=`<div class="ask"><span>${l}</span><i>${pic(l)}</i></div><div class="tk" style="--c:${n==4?2:3}">${set.map(([c,k],j)=>`<button data-l="${c}" data-j="${j}">${kid(...k,c)}</button>`).join('')}</div><div class="team">${team}</div>`;
-  repeat=()=>say('l'+l);say(...(i%2?['l'+l]:['terek','l'+l]));
-  stage.querySelector('.tk').onclick=async e=>{const b=e.target.closest('button');if(!b||busy)return;
-   if(b.dataset.l!=l){miss=1;wrong(b);return say('l'+b.dataset.l,'no')}
-   busy=true;learn(l,!miss);good();say('l'+l,praise());const B=b.getBoundingClientRect(),G=stage.querySelector('.team').getBoundingClientRect(),dx=G.x+G.width/2-B.x-B.width/2,dy=G.y+G.height/2-B.y-B.height/2;b.style.zIndex=3;
-   b.animate([{transform:'none'},{transform:`translate(${dx*.3}px,${dy*.3-30}px) rotate(-8deg)`},{transform:`translate(${dx*.65}px,${dy*.65-24}px) rotate(8deg)`},{transform:`translate(${dx}px,${dy}px) scale(.6)`}],{duration:900,fill:'forwards'});
-   await wait(900);if(!live(t))return;b.style.visibility='hidden';team+=`<i>${kid(...set[b.dataset.j][1],l)}</i>`;stage.querySelector('.team').innerHTML=team;boom(stage.querySelector('.team').lastChild);i++;dots(i,N);await wait(1300);next()}})()},
+terek(t){let i=0;const N=5,todo=pick(N),look=()=>[rnd(2),rnd(2),rnd(4)],poplar=(a,b)=>S('50 120',`<path d="M20 60h9v58h-9z" fill="#8b5a2b"/><path d="M25 2Q48 50 37 96Q25 106 13 96Q2 50 25 2z" fill="${a}"/><path d="M25 2Q48 50 37 96Q32 101 25 102z" fill="${b}"/>`);
+ const me=[...st.av];let team=[look(),me,look()];
+ stage.innerHTML=`<div class="ask"><span></span><i></i></div><div class="fld"><i class="tr a">${poplar('#f2f8ec','#cfe0c6')}</i><i class="tr bl">${poplar('#3b8fc4','#2a6f9c')}</i><div class="row op"></div><div class="row tm"></div></div>`;
+ const fld=stage.querySelector('.fld'),op=fld.querySelector('.op'),tm=fld.querySelector('.tm');
+ const draw=x=>{tm.style.setProperty('--n',team.length);tm.innerHTML=team.map((k,j)=>`<i class="${j==x?'new':''}">${kidF(k)}</i>`).join('')};draw();
+ const box=e=>{const a=e.getBoundingClientRect(),f=fld.getBoundingClientRect();return{x:a.x-f.x,y:a.y-f.y,w:a.width,h:a.height}};
+ /* чуркоо: A кутусунан B чекитине секирип барат */
+ const dash=async(html,A,B,ms=950)=>{const e=document.createElement('i');e.className='run';e.innerHTML=html;e.style.cssText=`left:${A.x}px;top:${A.y}px;width:${A.w}px;height:${A.h}px`;fld.append(e);const dx=B.x+B.w/2-A.x-A.w/2,dy=B.y+B.h-A.y-A.h,c=B.h/A.h,K=8,f=[];for(let j=0;j<=K;j++){const u=j/K;f.push({transform:`translate(${dx*u}px,${dy*u-(j%2?A.h*.09:0)}px) scale(${1+(c-1)*u}) rotate(${j%2?5:-5}deg)`})}
+  e.style.transformOrigin='50% 100%';e.animate(f,{duration:ms,fill:'forwards'});for(let j=0;j<4;j++)setTimeout(()=>live(t)&&hoof(),j*ms/4);await wait(ms);return e};
+ const split=(row,g)=>[...row.children].forEach((c,j)=>c.style.transform=j<g?`translateX(-${16+4*(j==g-1)}%) rotate(-${j==g-1?13:4}deg)`:`translateX(${16+4*(j==g)}%) rotate(${j==g?13:4}deg)`);
+ (async function next(){if(!live(t))return;dots(i,N);if(i==N){fest();tm.classList.add('jp');op.classList.add('jp');await wait(1900);return live(t)&&win()}
+  const l=todo[i],n=Math.max(3,Math.min(count(),innerWidth/innerHeight<.8&&innerWidth<600?4:6)),set=mix([l,...few(pool(),l,n-1)]).map(c=>[c,look()]);let busy=false,miss=0;
+  stage.querySelector('.ask').innerHTML=`<span>${l}</span><i>${pic(l)}</i>`;op.style.setProperty('--n',n);op.innerHTML=set.map(([c,k],j)=>`<button data-l="${c}" data-j="${j}" aria-label="${c}">${kidF(k,c)}</button>`).join('');
+  const chant=()=>{for(const q of[op,tm]){q.classList.remove('sway');void q.offsetWidth;q.classList.add('sway')}say('terek','l'+l)};repeat=chant;chant();
+  op.onclick=async e=>{const b=e.target.closest('button');if(!b||busy)return;
+   if(b.dataset.l!=l){miss++;wrong(b);if(miss>1)op.querySelector(`[data-l="${l}"]`).classList.add('hint');return say('l'+b.dataset.l,'no')}
+   busy=true;learn(l,!miss);op.classList.remove('sway');tm.classList.remove('sway');good();say('l'+l,praise());b.classList.remove('hint');
+   const j=+b.dataset.j,K=set[j][1],g=Math.ceil(team.length/2),B=box(b);let R;
+   const gap=()=>{const a=box(tm.children[g-1]),c=box(tm.children[g]||tm.children[g-1]);return{x:(a.x+c.x)/2,y:a.y,w:a.w,h:a.h}};
+   if(i%2){ /* биздин бала барып, чынжырды үзүп, ээрчитип келет */
+    const m=team.indexOf(team.find(k=>k===me)),E=tm.children[m],A=box(E);E.style.visibility='hidden';R=await dash(kidF(me),A,{x:B.x-B.w*.5,y:B.y,w:B.w*.8,h:B.h*.8});if(!live(t))return;split(op,j);boom(b);pluck(147);await wait(350);if(!live(t))return;
+    R.remove();b.style.visibility='hidden';const q=gap();dash(kidF(me),{x:B.x-B.w*.7,y:B.y,w:B.w,h:B.h},A,1050);R=await dash(kidF(K,l),B,q,1100);
+   }else{b.style.visibility='hidden';R=await dash(kidF(K,l),B,gap())}
+   if(!live(t))return;split(tm,g);boom(R);pluck(147);pluck(220,.08);await wait(420);if(!live(t))return;
+   fld.querySelectorAll('.run').forEach(x=>x.remove());team.splice(g,0,K);draw(g);i++;dots(i,N);await wait(1100);next()}})();},
 riddle(t){let i=0;const N=4,todo=pick(N,st.age<5?[...'АГДЖИКЛМНОӨПСТУҮЭЧ']:ABC);
  (function next(){if(!live(t))return;dots(i,N);if(i==N)return win();const l=todo[i],n=st.age==3?2:4;let busy=false;
   stage.innerHTML=`<div class="rt">${RIDDLE[l]}</div><div class="pg">${mix([l,...few(ABC,l,n-1)]).map(c=>`<button data-l="${c}" aria-label="${WORD[c]}">${pic(c)}</button>`).join('')}</div><div style="height:6px;flex:none"></div>`;
@@ -507,24 +559,48 @@ async shyr(t){let i=0;const NN=focus?3:4,todo=pick(NN);try{await document.fonts.
   c.onpointerup=c.onpointercancel=()=>last=null;
   repeat=()=>say('l'+l,...(i?['w'+l]:['shyr']));repeat()})()}
 };
-function race1(t){stage.className='race1';let i=0,pos=[0,0,0];const N=6,first=pool().filter(l=>!'ҢЪЬ'.includes(l)),todo=pick(N,first);
- stage.innerHTML=`<div class="track">${[1,0,2].map((h,j)=>`<i class="hs" id="h${h}" style="top:${j*33.3}%;left:0">${horse()}</i>`).join('')}</div><div class="q" id="q"></div><div class="opts" id="o"></div>`;
- [['#h1','hue-rotate(320deg) brightness(.65)'],['#h2','grayscale(1) brightness(1.25)']].forEach(([s,f])=>stage.querySelector(s).style.filter=f);
- stage.querySelector('#h0').style.background='radial-gradient(#ffc62eb0,transparent 68%)';
- const move=()=>pos.forEach((p,k)=>{const h=$('h'+k);h.style.left=`calc((100% - 92px)*${Math.min(p,N)/N})`;h.classList.add('run');clearTimeout(h.tm);h.tm=setTimeout(()=>h.classList.remove('run'),950)});
- (function next(){if(!live(t))return;dots(i,N);if(i==N)return win();
+/* туяк добушу */
+function hoof(v=.25){if(!ac)return;const n=ac.sampleRate*.05|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=420+rnd(160);g.gain.value=v*3;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start()}
+const uri=x=>`url("data:image/svg+xml,${encodeURIComponent(x.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
+let strips;
+/* жарыш талаасы: riders=[[ат түсү, баланын кийими, жолу 0..2]] */
+function arena(el,t,riders,N){
+ strips||=[S('700 120','<path d="M0 120V70L70 20L130 66L210 8L300 70L370 34L450 74L540 14L620 66L700 70V120z" fill="#8fb9dc"/><path d="M210 8l-28 24 14-3 12 9 11-10 17 6zM540 14l-24 21 13-3 11 8 10-9 15 6z" fill="#fff"/><path d="M0 120V92Q90 60 180 88T360 84T540 88T700 92V120z" fill="#5fa866"/>'),
+  S('900 130',`<path d="M0 128V112H900V128z" fill="#7cc255"/>${[40,470].map((x,j)=>`<svg x="${x}" y="8" width="160" height="116" viewBox="0 0 300 215">${yurt(6)}</svg>`).join('')}${[230,276,322,650,698,746,792].map((x,j)=>`<svg x="${x}" y="${44+j%2*6}" width="46" height="78" viewBox="0 0 120 200">${kidS(j%2,(j>>1)%2,j%4)}</svg>`).join('')}${[212,380,630,850].map((x,j)=>`<path d="M${x} 124V22" stroke="#8b5a2b" stroke-width="5"/><path d="M${x} 22l44 12-44 14z" fill="${['#c8202f','#ffc62e','#1b6fb8','#c8202f'][j]}"/>`).join('')}<path d="M0 122H900" stroke="#fff6e2" stroke-width="5"/>${[...Array(15)].map((_,i)=>`<path d="M${i*60+20} 112v18" stroke="#fff6e2" stroke-width="6"/>`).join('')}`),
+  S('500 100','<g stroke="#b98645" stroke-width="4" stroke-linecap="round"><path d="M20 22h46M180 30h60M330 18h40M90 52h70M270 58h50M420 50h46M40 80h40M200 84h64M360 78h50"/></g><g fill="#4c9d42"><path d="M120 100l5-16 5 12 6-18 5 22zM400 100l5-14 5 10 6-16 5 20z"/></g>')];
+ el.classList.add('rc');el.innerHTML=`<div class="ly hl"></div><div class="ly cr"></div><div class="gd"></div><div class="ly gr"></div>${riders.map(([h,k,lane],j)=>`<i class="st" id="h${j}" style="bottom:${(riders.length<3?[1,28]:[1,17,33])[lane]}%;z-index:${3-lane+2};left:0"><i class="du">${S('60 40','<g fill="#f3dcb0"><circle cx="16" cy="26" r="12"/><circle cx="34" cy="20" r="14"/><circle cx="48" cy="30" r="9"/></g>')}</i>${steed(h,k)}</i>`).join('')}<i class="fin">${S('70 200','<path d="M4 0h9v200H4zM57 14h8v150h-8z" fill="#8b5a2b"/><path d="M2 8H68V44H2z" fill="#c8202f"/><path d="M2 8H68V44H2z" fill="none" stroke="#ffc62e" stroke-width="4"/><text x="35" y="32" text-anchor="middle" font-size="16" font-weight="1000" fill="#fff">МААРА</text><path class="rb" d="M8 112L61 104V118L8 128z" fill="#ffc62e"/>')}</i><div class="mp">${riders.map(([h])=>`<i style="background:${HC[h][0]};left:0"></i>`).join('')}</div>`;
+ const L=['.hl','.cr','.gr'].map(q=>el.querySelector(q)),ratio=[700/120,900/130,5],sp=[14,70,300];let an=[],rate=.55,tm;
+ const lay=()=>{an.forEach(a=>a.cancel());an=L.map((e,j)=>{const W=e.clientHeight*ratio[j];e.style.width=`calc(100% + ${W+2}px)`;e.style.backgroundImage=uri(strips[j]);if(calm)return null;const a=e.animate([{transform:'none'},{transform:`translateX(-${W}px)`}],{duration:W/sp[j]*1000,iterations:1/0});a.playbackRate=rate;return a}).filter(Boolean)};
+ const ro=new ResizeObserver(()=>live(t)?lay():ro.disconnect());ro.observe(el);
+ const speed=v=>{rate=v;an.forEach(a=>a.playbackRate=v)};
+ const H=riders.map((_,j)=>el.querySelector('#h'+j)),M=el.querySelectorAll('.mp i');
+ return{H,put(pos,base){H.forEach((h,j)=>{const x=Math.max(-4,Math.min(70,32+(pos[j]-base)*20));h.style.left=`calc((100% - ${h.offsetWidth||90}px)*${x/100})`;M[j].style.left=Math.min(1,pos[j]/N)*100+'%'})},
+  sprint(k,ms=1500){speed(2.6);H[k].classList.add('go');for(let j=0;j<ms/130;j++)setTimeout(()=>live(t)&&hoof(j%3?.16:.28),j*130);clearTimeout(tm);tm=setTimeout(()=>{H.forEach(h=>h.classList.remove('go'));speed(.55)},ms)},
+  trip(k){H[k].classList.remove('sl');void H[k].offsetWidth;H[k].classList.add('sl')},
+  async finish(k){speed(3);clearTimeout(tm);H.forEach(h=>h.classList.add('go'));const F=el.querySelector('.fin'),w=el.clientWidth,hx=H[k].getBoundingClientRect(),ex=el.getBoundingClientRect();const X=hx.right-ex.x-10;
+   for(let j=0;j<14;j++)setTimeout(()=>live(t)&&hoof(j%3?.16:.28),j*120);
+   F.animate([{transform:`translateX(${w+20}px)`},{transform:`translateX(${X}px)`,offset:.6},{transform:`translateX(${X-w*.8}px)`}],{duration:1900,fill:'forwards'});await wait(1140);if(!live(t))return;F.classList.add('cut');boom(H[k]);fest();await wait(900);speed(.8);await wait(700)}}}
+function race1(t){stage.className='race1';let i=0,run1=0,slip=0;const N=6,first=pool().filter(l=>!'ҢЪЬ'.includes(l)),todo=pick(N,first),lead=[[1.3,.8,.4,-.6,-1,-1.300,-1.600],[-.9,-.7,.9,.7,-.4,-.7,-1.100]];
+ stage.innerHTML='<div class="track"></div><div class="q" id="q"></div><div class="opts" id="o"></div>';
+ const A=arena(stage.querySelector('.track'),t,[[0,st.av,1],[1,[0,1,2],2],[2,[1,0,3],0]],N),place=()=>A.put([i,Math.min(N-.4,i+lead[0][i]+slip),Math.min(N-.6,i+lead[1][i]+slip)],i);place();
+ (function next(){if(!live(t))return;dots(i,N);
   const l=todo[i];let busy=false,miss=0;$('q').innerHTML=pic(l);
   $('o').innerHTML=mix([l,...few(first,l,count()-1)]).map(c=>`<button class="tile" data-l="${c}">${c}</button>`).join('');
   repeat=()=>say('w'+l,...(i?[]:['race']));repeat();
   $('o').onclick=async e=>{const b=e.target.closest('.tile');if(!b||busy)return;
-   if(b.dataset.l==l){learn(l,!miss);busy=true;b.style.background='var(--sun)';i++;pos[0]=i;for(const k of[1,2])pos[k]=Math.min(N-.8,pos[k]+.55+Math.random()*.6);move();good();say('l'+l,'w'+l,praise());dots(i,N);await wait(2700);next()}
-   else{miss=1;wrong(b);say('l'+b.dataset.l,'no')}}})()}
+   if(b.dataset.l==l){learn(l,!miss);busy=true;b.classList.remove('hint');b.style.background='var(--sun)';boom(b);i++;run1=miss?0:run1+1;slip=0;A.H[0].classList.toggle('tul',run1>=3);
+    if(run1==3){const q=document.createElement('b');q.className='tl';q.textContent='Тулпар!';stage.querySelector('.track').append(q);setTimeout(()=>q.remove(),2400);boom(A.H[0])}
+    good();say('l'+l,'w'+l,praise());dots(i,N);place();
+    if(i==N){await A.finish(0);return live(t)&&win()}
+    A.sprint(0);await wait(2600);next()}
+   else{miss++;wrong(b);A.trip(0);slip=Math.min(.6,slip+.25);place();if(miss>1)$('o').querySelector(`[data-l="${l}"]`).classList.add('hint');say('l'+b.dataset.l,'no')}}})()}
 function race2(t){stage.className='race2';const N=6,pos=[0,0],first=pool().filter(l=>!'ҢЪЬ'.includes(l)),n=Math.min(3,count());let over=false;
- stage.innerHTML=`<div class="side up" id="p1"></div><div class="track t2"><i class="hs" id="h1" style="top:0;left:0">${horse()}</i><i class="hs" id="h0" style="top:50%;left:0">${horse()}</i></div><div class="side" id="p0"></div>`;$('h1').style.filter='grayscale(1) brightness(1.25)';repeat=()=>{};
- const next=k=>{const l=pick(1,first)[0],p=$('p'+k);p.innerHTML=`<div class="q">${pic(l)}</div><div class="opts">${mix([l,...few(first,l,n-1)]).map(c=>`<button class="tile" data-l="${c}">${c}</button>`).join('')}</div>`;let busy=false;
-  p.querySelector('.opts').onclick=async e=>{const b=e.target.closest('.tile');if(!b||busy||over)return;if(b.dataset.l!=l){busy=true;wrong(b);await wait(700);busy=false;return}
-   busy=true;b.style.background='var(--sun)';pos[k]++;good();boom(b);const h=$('h'+k);h.style.left=`calc((100% - 92px)*${pos[k]/N})`;h.classList.add('run');setTimeout(()=>h.classList.remove('run'),950);
-   if(pos[k]==N){over=true;fest();await wait(1600);return live(t)&&win(1)}await wait(750);if(live(t)&&!over)next(k)}};next(0);next(1)}
+ stage.innerHTML='<div class="side up" id="p1"></div><div class="track t2"></div><div class="side" id="p0"></div>';repeat=()=>{};
+ const A=arena(stage.querySelector('.track'),t,[[0,st.av,0],[2,[1-st.av[0],0,(st.av[2]+1)%4],1]],N),place=()=>A.put(pos,(pos[0]+pos[1])/2-.4);place();
+ const next=k=>{const l=pick(1,first)[0],p=$('p'+k);let miss=0;p.innerHTML=`<div class="q">${pic(l)}</div><div class="opts">${mix([l,...few(first,l,n-1)]).map(c=>`<button class="tile" data-l="${c}">${c}</button>`).join('')}</div>`;let busy=false;
+  p.querySelector('.opts').onclick=async e=>{const b=e.target.closest('.tile');if(!b||busy||over)return;if(b.dataset.l!=l){busy=true;wrong(b);A.trip(k);if(++miss>1)p.querySelector(`[data-l="${l}"]`).classList.add('hint');await wait(700);busy=false;return}
+   busy=true;b.classList.remove('hint');b.style.background='var(--sun)';pos[k]++;good();boom(b);place();
+   if(pos[k]==N){over=true;await A.finish(k);return live(t)&&win(1)}A.sprint(k,1100);await wait(750);if(live(t)&&!over)next(k)}};next(0);next(1)}
 function face(l,i){const w=WORD[l],p=w.toUpperCase().indexOf(l),c=COL[i%5];return `<button class="card" id="cd" style="--c:${c}"><span class="L">${l} ${l.toLowerCase()}</span><span class="P">${pic(l)}</span><span class="W">${w.slice(0,p)}<em>${w[p]}</em>${w.slice(p+1)}</span></button>`}
 function card(i){stage.className='day';const l=ABC[i],c=COL[i%5];if(!st.seen.includes(l)){st.seen+=l;save()}
  stage.innerHTML=face(l,i)+`${TWIST[l]?`<button class="tw" id="tw" style="--c:${c};margin:0">Жаңылмач: ${TWIST[l]}</button>`:''}<div class="nav"><button class="rnd" id="pv" style="width:72px;height:72px" aria-label="Мурунку"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#c8202f" stroke-width="4" stroke-linecap="round"/></svg></button><button class="rnd" id="ls" style="width:72px;height:72px" aria-label="Бардык тамгалар"><svg viewBox="0 0 24 24" fill="#c8202f"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></svg></button><button class="rnd" id="nx" style="width:72px;height:72px" aria-label="Кийинки"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#c8202f" stroke-width="4" stroke-linecap="round"/></svg></button></div>`;
