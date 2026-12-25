@@ -420,7 +420,7 @@ document.querySelectorAll('[data-svg]').forEach(e=>e.innerHTML=SVG[e.dataset.svg
 $('fl').innerHTML=Array.from({length:46},(_,i)=>{const x=(i*173)%800,y=520+(i*97)%470;return `<circle cx="${x}" cy="${y}" r="5" fill="${['#fff','#ffd84d','#e8394a'][i%3]}"/><circle cx="${x}" cy="${y}" r="2" fill="#f0a000"/>`}).join('');
 /* ---------- үн ---------- */
 let ac,cur,turn=0,talk=0;
-const load=(self.V64?Promise.resolve(self.V64).then(t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer):fetch('voice.mp3').then(r=>r.arrayBuffer())).catch(()=>null),clip={};
+const load=(self.V64?Promise.resolve(self.V64).then(t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer):fetch('voice-5cc49d0c.mp3').then(r=>r.arrayBuffer())).catch(()=>null),clip={};
 const getClip=k=>clip[k]??=load.then(b=>b&&ac.decodeAudioData(b.slice(VOICE[k][0],VOICE[k][0]+VOICE[k][1]))).catch(()=>null);
 function wake(){try{if(!ac){if(navigator.audioSession)navigator.audioSession.type='playback';ac=new (window.AudioContext||webkitAudioContext)();}if(ac.state!='running')ac.resume()}catch(e){}}
 addEventListener('pointerdown',wake,true);addEventListener('click',wake,true);
