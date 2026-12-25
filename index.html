@@ -279,10 +279,10 @@ const D=[294,330,392,440,494,587];let mus,vol;
 const mload=load.then(()=>self.M64?new Blob([Uint8Array.from(atob(self.M64),c=>c.charCodeAt(0))],{type:'audio/mpeg'}):fetch('music.mp3').then(r=>r.ok?r.blob():null)).catch(()=>null).then(b=>{if(b){mus=new Audio(URL.createObjectURL(b));mus.loop=true}});
 /* music.mp3 жок болсо, кыска комуз күүсү өзү ойнойт */
 const TUNE=[0,2,3,2,4,3,2,0,1,2,3,5,4,3,2,1];let beat=0,nomus=false;mload.then(()=>nomus=!mus);
-setInterval(()=>{if(!nomus||!ac||st.m||document.hidden||ac.state!='running'||screen=='komuz')return;const b=beat++%32;if(Date.now()<talk)return;pluck(D[TUNE[b%16]]/(b>15&&b%2?2:1),0,.05);if(b%4==0)pluck(147,0,.045)},340);
+setInterval(()=>{if(!nomus||!ac||st.m||document.hidden||ac.state!='running'||screen=='komuz')return;const b=beat++%32;if(Date.now()<talk)return;pluck(D[TUNE[b%16]]/(b>15&&b%2?2:1),0,.16);if(b%4==0)pluck(147,0,.12)},340);
 function tune(){if(!mus||!ac||ac.state!='running')return;const off=st.m||document.hidden||screen=='komuz';
  if(!vol){vol=ac.createGain();vol.gain.value=0;ac.createMediaElementSource(mus).connect(vol).connect(ac.destination)}
- vol.gain.setTargetAtTime(off?0:Date.now()<talk?.12:.42,ac.currentTime,.12);
+ vol.gain.setTargetAtTime(off?0:Date.now()<talk?.22:.85,ac.currentTime,.12);
  if(off){if(!mus.paused&&vol.gain.value<.01)mus.pause()}else if(mus.paused)mus.play().catch(()=>{})}
 setInterval(tune,200);addEventListener('click',()=>tune());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mus)mus.pause()});
