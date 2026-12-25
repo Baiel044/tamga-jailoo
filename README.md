@@ -4,6 +4,8 @@
 
 **Автору:** Бактыбек уулу Байэл, Таш-Көмүр аймактык колледжи
 
+**Байланыш:** [WhatsApp +996 508 185 838](https://wa.me/996508185838) · [Telegram @baiel044](https://t.me/baiel044) · [baiel290304@gmail.com](mailto:baiel290304@gmail.com)
+
 **Ойноо:** https://baiel044.github.io/tamga-jailoo/
 
 ## Мүмкүнчүлүктөрү
