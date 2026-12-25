@@ -275,11 +275,11 @@ async function say(...keys){const t=++turn;try{cur&&cur.stop()}catch(e){}if(!ac)
 function pluck(f,at=0,v=.22){if(!ac)return;const n=ac.sampleRate,N=Math.round(n/f),b=ac.createBuffer(1,n*.8,n),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=i<N?Math.random()*2-1:(d[i-N]+d[i-N+1])*.497;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;s.buffer=b;s.connect(g).connect(ac.destination);s.start(ac.currentTime+at)}
 const good=()=>[294,330,440].forEach((f,i)=>pluck(f,i*.09)),bad=()=>pluck(147),fest=()=>[294,330,392,440,587,440,587].forEach((f,i)=>pluck(f,i*.13));
 /* арткы күү («Ак бакай», комуз): сүйлөгөндө акырындайт, «Комуз» оюнунда тынчыйт */
-const D=[294,330,392,440,494,587];let mus,vol;
-const mload=Promise.resolve().then(()=>self.M64?new Blob([Uint8Array.from(atob(self.M64),c=>c.charCodeAt(0))],{type:'audio/mpeg'}):fetch('music.mp3').then(r=>r.ok?r.blob():null)).catch(()=>null).then(b=>{if(b){mus=new Audio(URL.createObjectURL(b));mus.loop=true;mus.preload='auto';wake();tune()}});
+const D=[294,330,392,440,494,587];let mus,vol,loud=1; // loud: music.m4a баштапкы жазуу, катуураак
+const mload=Promise.resolve().then(()=>self.M64?new Blob([Uint8Array.from(atob(self.M64),c=>c.charCodeAt(0))],{type:'audio/mpeg'}):fetch('music.m4a').then(r=>{loud=.4;return r.ok?r.blob():null})).catch(()=>null).then(b=>{if(b){mus=new Audio(URL.createObjectURL(b));mus.loop=true;mus.preload='auto';wake();tune()}});
 function tune(){if(!mus||!ac||ac.state!='running')return;const off=st.m||document.hidden||screen=='komuz';
  if(!vol){vol=ac.createGain();vol.gain.value=0;ac.createMediaElementSource(mus).connect(vol).connect(ac.destination)}
- vol.gain.setTargetAtTime(off?0:Date.now()<talk?.22:.85,ac.currentTime,.12);
+ vol.gain.setTargetAtTime(off?0:loud*(Date.now()<talk?.22:.85),ac.currentTime,.12);
  if(off){if(!mus.paused&&vol.gain.value<.01)mus.pause()}else if(mus.paused)mus.play().catch(()=>{})}
 setInterval(tune,200);for(const e of['pointerup','click','keydown'])addEventListener(e,()=>{wake();tune()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mus)mus.pause()});
